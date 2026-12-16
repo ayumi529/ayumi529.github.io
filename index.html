@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ja" data-accent="a" data-en="mont" data-ja="noto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AYUMI URATA Portfolio</title>
+<meta name="description" content="Ayumi Urata — HR × Web Development portfolio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@500;600;700&family=Jost:wght@500;600;700&family=Outfit:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --band: #F6F5F2;
+    --ink: #222220;
+    --sub: #6A6862;
+    --line: #E3E0D8;
+    --accent: #2E5A4C;
+    --accent-soft: #E6EDE9;
+    --en: "Montserrat";
+    --ja: "Noto Sans JP";
+    --head: var(--en), var(--ja), sans-serif;
+    --font: var(--ja), sans-serif;
+  }
+  [data-accent="b"] { --accent: #A9502E; --accent-soft: #F3E6DE; }
+  [data-accent="c"] { --accent: #B0506A; --accent-soft: #F6E6EB; }
+  [data-accent="d"] { --accent: #9A5A78; --accent-soft: #F1E6EC; }
+  [data-accent="e"] { --accent: #1F4B7A; --accent-soft: #E3EAF2; }
+  [data-accent="f"] { --accent: #3B6B8F; --accent-soft: #E5EDF3; }
+  [data-en="poppins"] { --en: "Poppins"; }
+  [data-en="jost"] { --en: "Jost"; }
+  [data-en="outfit"] { --en: "Outfit"; }
+  [data-ja="zen"] { --ja: "Zen Kaku Gothic New"; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.9; letter-spacing: .03em; -webkit-font-smoothing: antialiased; }
+  :lang(ja) h1, :lang(ja) h2, :lang(ja) h3, :lang(ja) h4, :lang(ja) .lead, :lang(ja) .catch { word-break: auto-phrase; text-wrap: pretty; }
+  a { color: inherit; }
+  img, video { display: block; max-width: 100%; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .narrow { max-width: 820px; }
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.96); box-shadow: 0 1px 0 var(--line); }
+  header .wrap { max-width: none; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: var(--head); font-weight: 700; font-size: 18px; letter-spacing: .06em; text-decoration: none; white-space: nowrap; }
+  nav { display: flex; gap: 24px; align-items: center; font-family: var(--head); font-size: 13px; font-weight: 600; letter-spacing: .08em; }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--accent); }
+  .lang { display: flex; border: 1px solid var(--ink); border-radius: 2px; font-size: 12px; }
+  .lang button { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 3px 8px; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+  /* sections */
+  .sec { padding: 104px 0; }
+  .sec.band { background: var(--band); }
+  .sec-h { text-align: center; margin-bottom: 56px; }
+  .sec-h h2 { font-family: var(--head); font-size: 34px; font-weight: 700; letter-spacing: .1em; line-height: 1.2; }
+  .sec-h::after { content: ""; display: block; width: 32px; height: 3px; background: var(--accent); margin: 18px auto 0; }
+
+  /* hero */
+  .hero { min-height: calc(88vh - 60px); display: grid; place-items: center; text-align: center; padding: 80px 24px; }
+  .hero h1 { font-family: var(--head); font-size: clamp(40px, 7vw, 68px); font-weight: 700; letter-spacing: .1em; line-height: 1.1; }
+  .hero .role { font-family: var(--head); font-size: 15px; font-weight: 600; letter-spacing: .24em; margin-top: 12px; color: var(--accent); }
+  .hero .tag { font-family: var(--head); font-size: clamp(20px, 2.6vw, 26px); font-weight: 600; letter-spacing: .02em; margin: 40px auto 0; }
+  .hero .catch { font-size: clamp(15px, 1.7vw, 17px); font-weight: 400; line-height: 1.9; margin: 14px auto 0; max-width: 34em; color: var(--muted, #555); }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 900px; margin: 56px auto 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .facts div { padding: 18px 12px; text-align: center; }
+  .facts div + div { border-left: 1px solid var(--line); }
+  .facts b { font-family: var(--head); font-size: 30px; font-weight: 700; line-height: 1.2; display: block; }
+  .facts b small { font-size: 14px; margin-left: 2px; }
+  .facts span { font-size: 12px; color: var(--sub); white-space: nowrap; }
+
+  /* works grid */
+  .works-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 32px; list-style: none; }
+  .wcard { display: block; text-decoration: none; background: #fff; border: 1px solid var(--line); transition: border-color .2s; }
+  .wcard:hover { border-color: var(--ink); }
+  .wcard .thumb { aspect-ratio: 16/10; overflow: hidden; background: var(--band); border-bottom: 1px solid var(--line); }
+  .wcard .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s ease; }
+  .wcard:hover .thumb img { transform: scale(1.03); }
+  .wcard .body { padding: 22px 24px 26px; }
+  .wcard h3 { font-family: var(--head); font-size: 22px; font-weight: 700; letter-spacing: .04em; }
+  .wcard p { font-size: 14px; color: var(--sub); margin: 6px 0 14px; line-height: 1.8; }
+  .wcard p .sub { display: block; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .wcard .go { font-family: var(--head); font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--accent); margin-top: 16px; display: inline-block; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips li { font-size: 12px; line-height: 1.6; padding: 2px 9px; background: var(--band); border-radius: 2px; color: var(--sub); }
+  .wcard.soon { border-style: dashed; background: transparent; }
+  .wcard.soon .thumb { display: grid; place-items: center; font-family: var(--head); font-weight: 600; letter-spacing: .14em; color: #B9B5AB; background: transparent; }
+
+  /* skills */
+  .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .skill { border: 1px solid var(--line); padding: 28px 26px; background: #fff; display: flex; flex-direction: column; }
+  .skill .icons { display: flex; gap: 10px; height: 36px; align-items: center; margin-bottom: 18px; }
+  .skill .icons img { height: 32px; width: auto; }
+  .skill .cat { font-family: var(--head); font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--accent); text-transform: uppercase; }
+  .skill h3 { font-size: 18px; font-weight: 700; line-height: 1.5; margin: 4px 0 10px; }
+  .skill p { font-size: 14px; color: var(--sub); line-height: 1.85; }
+  .skill .chips { margin-top: auto; padding-top: 14px; }
+  .skill .chips li { background: var(--accent-soft); color: var(--accent); }
+
+  /* about */
+  .about { max-width: 720px; margin: 0 auto; }
+  .about p + p { margin-top: 16px; }
+
+  /* contact */
+  form { display: grid; gap: 22px; max-width: 640px; margin: 0 auto; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+  label em { font-style: normal; font-size: 11px; color: #fff; background: var(--accent); padding: 0 6px; border-radius: 2px; margin-left: 8px; }
+  input, textarea { font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1px solid #CFCBC1; border-radius: 2px; padding: 12px 14px; }
+  textarea { min-height: 170px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .btn { justify-self: center; font-family: var(--head); font-size: 14px; font-weight: 700; letter-spacing: .14em; background: var(--ink); color: #fff; border: 0; border-radius: 2px; padding: 16px 64px; cursor: pointer; margin-top: 8px; }
+  .btn:hover { background: var(--accent); }
+  .sns { display: flex; justify-content: center; gap: 32px; margin-top: 48px; font-family: var(--head); font-weight: 700; font-size: 14px; letter-spacing: .1em; }
+  .sns a { text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  footer { text-align: center; padding: 32px 0; font-family: var(--head); font-size: 12px; letter-spacing: .1em; color: var(--sub); background: var(--band); }
+
+  /* work detail page */
+  .d-head { text-align: center; padding: 88px 0 48px; }
+  .d-head .no { font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: .2em; color: var(--accent); }
+  .d-head h1 { font-family: var(--head); font-size: clamp(40px, 6vw, 60px); font-weight: 700; letter-spacing: .06em; line-height: 1.15; margin: 8px 0 18px; }
+  .d-head .lead { font-size: 18px; font-weight: 500; max-width: 30em; margin: 0 auto; }
+  .d-head .lead .sub { display: block; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .d-head .lead .desc { display: block; font-size: 16px; font-weight: 400; color: var(--sub); }
+  .d-video { border: 1px solid var(--line); background: #fff; }
+  .d-video img { width: 100%; }
+  .d-cta { margin-top: 28px; }
+  .d-cta a { display: inline-block; font-family: var(--head); font-size: 14px; font-weight: 700; letter-spacing: .08em; text-decoration: none; background: var(--ink); color: #fff; padding: 14px 40px; }
+  .d-cta a:hover { background: var(--accent); }
+  .d-video video { width: 100%; }
+  .info { margin: 56px auto 0; border-top: 2px solid var(--ink); }
+  .info div { display: grid; grid-template-columns: 180px 1fr; border-bottom: 1px solid var(--line); }
+  .info dt, .info dd { padding: 16px 4px; font-size: 15px; }
+  .info dt { font-weight: 700; }
+  .info dd a { color: var(--accent); overflow-wrap: anywhere; }
+  .d-sec { margin-top: 96px; }
+  .d-sec > h2 { font-size: 24px; font-weight: 700; padding-left: 16px; border-left: 4px solid var(--accent); line-height: 1.4; margin-bottom: 28px; }
+  .d-sec p + p { margin-top: 14px; }
+  .story { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .story > div { background: var(--band); padding: 28px 30px; }
+  .story h3 { font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+  .flow { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; counter-reset: s; }
+  .flow li { counter-increment: s; background: #fff; border: 1px solid var(--line); padding: 22px 16px; position: relative; }
+  .flow li::before { content: "STEP " counter(s, decimal-leading-zero); display: block; font-family: var(--head); font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--accent); margin-bottom: 8px; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; right: -9px; top: 50%; width: 6px; height: 6px; border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); transform: translateY(-50%) rotate(45deg); z-index: 1; }
+  .flow b { display: block; font-size: 15px; line-height: 1.5; margin-bottom: 6px; }
+  .flow span { font-size: 13px; color: var(--sub); line-height: 1.75; display: block; }
+  .feat { display: grid; grid-template-columns: 1.4fr 1fr; gap: 44px; align-items: center; padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .feat:first-of-type { padding-top: 8px; }
+  .feat.flip { grid-template-columns: 1fr 1.4fr; }
+  .feat.flip .shot { order: 2; }
+  .shot { border: 1px solid var(--line); background: #fff; }
+  .feat .n { font-family: var(--head); font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--accent); }
+  .feat h3 { font-size: 21px; font-weight: 700; line-height: 1.5; margin: 6px 0 12px; }
+  .feat p { font-size: 15px; color: var(--sub); }
+  .feat ul { margin-top: 14px; font-size: 14px; list-style: none; }
+  .feat ul li { padding-left: 16px; position: relative; }
+  .feat ul li::before { content: ""; position: absolute; left: 2px; top: .8em; width: 6px; height: 6px; background: var(--accent); }
+  .more { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .more div { border: 1px solid var(--line); padding: 20px 22px; }
+  .more b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .more span { font-size: 14px; color: var(--sub); line-height: 1.75; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; border-top: 2px solid var(--ink); }
+  th, td { text-align: left; vertical-align: top; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+  th { width: 34%; font-weight: 700; padding-right: 20px; }
+  td { color: var(--sub); }
+  .points { list-style: none; display: grid; gap: 16px; counter-reset: p; }
+  .points li { counter-increment: p; display: grid; grid-template-columns: 56px 1fr; gap: 8px; background: var(--band); padding: 22px 24px; }
+  .points li::before { content: counter(p, decimal-leading-zero); font-family: var(--head); font-size: 26px; font-weight: 700; color: var(--accent); line-height: 1.2; }
+  .points b { display: block; font-size: 16px; }
+  .points span { font-size: 14px; color: var(--sub); }
+  .back { text-align: center; margin: 96px 0 40px; }
+  .back a { display: inline-block; font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-decoration: none; border: 1px solid var(--ink); padding: 14px 44px; }
+  .back a:hover { background: var(--ink); color: #fff; }
+  .pager { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 24px; font-size: 14px; }
+  .pager a { text-decoration: none; color: var(--sub); }
+  .pager a b { display: block; color: var(--ink); font-family: var(--head); font-size: 17px; }
+
+
+  @media (max-width: 860px) {
+    .skill-grid { grid-template-columns: repeat(2, 1fr); }
+    .flow { grid-auto-flow: row; }
+    .flow li:not(:last-child)::after { right: 50%; top: auto; bottom: -9px; transform: translateX(50%) rotate(135deg); }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 15px; }
+    .wrap { padding: 0 16px; }
+    nav { gap: 12px; font-size: 11px; }
+    nav a.hide-sm { display: none; }
+    .logo { font-size: 15px; }
+    .sec { padding: 72px 0; }
+    .sec-h { margin-bottom: 40px; }
+    .sec-h h2 { font-size: 28px; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    .facts div { padding: 14px 8px; }
+    .facts span { white-space: normal; }
+    .facts div + div { border-left: 0; }
+    .facts div:nth-child(even) { border-left: 1px solid var(--line); }
+    .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .works-grid, .skill-grid, .story, .more { grid-template-columns: 1fr; }
+    .d-head { padding: 56px 0 32px; }
+    .d-video { margin: 0 -16px; border-left: 0; border-right: 0; }
+    .info div { grid-template-columns: 110px 1fr; }
+    .feat, .feat.flip { grid-template-columns: 1fr; gap: 18px; }
+    .feat.flip .shot { order: 0; }
+    .story > div { padding: 22px; }
+    .points li { grid-template-columns: 44px 1fr; padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#/">AYUMI URATA</a>
+    <nav>
+      <a href="#/works">WORKS</a>
+      <a href="#/skill" class="hide-sm">SKILL</a>
+      <a href="#/about" class="hide-sm">ABOUT</a>
+      <a href="#/contact">CONTACT</a>
+      <span class="lang"><button data-lang="ja" aria-pressed="true">JA</button><button data-lang="en" aria-pressed="false">EN</button></span>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+
+<script>
+/* ───────── 作品データ(本番では works.js に分離) ───────── */
+const WORKS = [
+  {
+    id: "trainnote", name: "TrainNote", repo: "https://github.com/ayumi529/TrainNote",
+    video: "tn/TrainNote_demo_v3.mp4", poster: "tn/TrainNote_03_note.png", thumb: "tn/TrainNote_03_note.png",
+    stack: ["React", "TypeScript", "Vite", "Claude API"],
+    ja: {
+      sub: "Claude APIを活用したAI技術ノート生成アプリ",
+      one: "授業の録音・文字起こし・コード・メモを集約し、AIで復習用ノートを生成。",
+      info: [["開発形態", "個人開発（企画・設計・実装・テスト）"], ["開発目的", "学習記録の一元管理と復習作業の効率化"], ["利用実績", "職業訓練のオンライン授業で継続的に使用。2026年5〜7月の約190コマを記録"], ["使用技術", "React 18 / TypeScript / Vite / Claude API / Web Speech API / IndexedDB"]],
+      problem: "オンライン授業の録音、コード、メモ、スクリーンショットを別々に管理していたため、復習に必要な情報を探すことに時間がかかっていました。",
+      solution: "授業ごとに学習記録を一元管理し、AIを活用して復習用ノートを自動生成するアプリを開発しました。実際の授業で使用しながら、必要な機能の追加や改善を行いました。",
+      flow: [["授業情報の登録", "科目・日付・時限・講師・学習目標を登録。"], ["学習内容の記録", "授業を録音・文字起こしし、コードや画像、メモを保存。"], ["AIへの質問", "授業中の疑問点について、記録した学習内容をもとにAIに質問。"], ["復習ノートの生成", "学習記録をもとにノートを自動生成。チャットによる修正も可能。"]],
+      feats: [
+        {"img": "tn/TrainNote_03_note.png", "t": "AIによる復習ノートの自動生成", "d": "文字起こし、コード、メモ、スクリーンショットをもとに、Claude APIを活用して復習用ノートを自動生成します。", "li": ["授業内容の要約・重要用語の解説", "コードの解説・エラーへの対処方法", "理解度を確認するためのQ&A", "学習内容の関連性と実務での活用例", "チャットによるノートの修正・HTML形式での保存"]},
+        {"img": "tn/TrainNote_02_memo_claude.png", "t": "学習内容に基づくAI質問応答", "d": "メモを「重要」「疑問点」「TODO」などのタグで分類。授業の記録をもとに、疑問点についてAIから回答を得ることができます。"},
+        {"img": "tn/TrainNote_01_code.png", "t": "コードの保存・管理", "d": "Java、Python、SQLなどのコードを、プログラミング言語やメモとともに保存します。保存したコードは後から確認でき、ワンクリックでコピーすることも可能です。"}
+      ],
+      more: [["リアルタイム文字起こし", "授業を録音しながら音声をテキストに変換。一時停止・再開、録音データのダウンロードにも対応。"], ["AIによる文字起こしの整形", "認識誤りや不要な発話をAIで修正し、読みやすい文章に整形。"], ["スクリーンショット管理", "コピー＆ペーストやドラッグ＆ドロップで複数の画像を保存。画像への説明文の追加にも対応。"], ["データのバックアップ・移行", "データをJSON形式でエクスポート・インポートし、別のPCへの移行にも対応。"], ["スマートフォンからのアクセス", "同一Wi-Fiネットワーク内で、スマートフォンのブラウザからアプリにアクセス可能。"], ["ブラウザ内でのデータ保存", "学習記録をブラウザ内に保存。AI機能の利用時には、必要なデータをClaude APIへ送信。"]],
+      tech: [["React 18 + TypeScript", "UIのコンポーネント設計・型安全性の確保"], ["Vite", "開発環境の構築・ビルド・APIリクエストの中継"], ["Claude API", "学習ノートの生成・質問応答・文字起こしの整形"], ["Web Speech API / MediaRecorder", "リアルタイム音声認識・録音機能の実装"], ["localStorage / IndexedDB", "テキスト・画像データのブラウザ内保存"]],
+      points: [["実際の利用を通じた継続的な改善", "職業訓練の授業で日常的に使用し、実際に発生した課題や不便な点をもとに機能の追加・改善を行った。"], ["AIの出力を安定させるプロンプト設計", "ノートの章構成、記載項目、出力形式をプロンプトで定義し、生成結果の一貫性を高める設計とした。"], ["ブラウザ内でのデータ管理", "学習記録をブラウザ内に保存する構成とし、データ保存用の外部データベースを必要としない設計とした。"]]
+    },
+    en: {
+      sub: "An AI study-note app using the Claude API",
+      one: "Brings together class recordings, transcripts, code and memos, and generates review notes with AI.",
+      info: [["Development", "Personal project (planning, design, build, testing)"], ["Purpose", "Keep learning records in one place and make review more efficient"], ["Usage", "Used throughout online vocational classes; about 190 class periods recorded, May–July 2026"], ["Stack", "React 18 / TypeScript / Vite / Claude API / Web Speech API / IndexedDB"]],
+      problem: "I kept class recordings, code, memos and screenshots in separate places, so finding what I needed for review took time.",
+      solution: "I built an app that keeps the learning records for each class in one place and uses AI to generate review notes. I used it in real classes and added and improved features as I went.",
+      flow: [["Register the class", "Subject, date, period, instructor and learning goals."], ["Record the class", "Record and transcribe the class, and save code, images and memos."], ["Ask AI", "Ask AI about questions from class, based on what was recorded."], ["Generate review notes", "Notes are generated from the learning records and can be revised through chat."]],
+      feats: [
+        {"img": "tn/TrainNote_03_note.png", "t": "AI-generated review notes", "d": "Using the Claude API, the app generates review notes from the transcript, code, memos and screenshots.", "li": ["Class summary and explanations of key terms", "Code walkthroughs and how to deal with errors", "Q&A to check understanding", "How topics connect and how they are used at work", "Revise notes through chat and save them as HTML"]},
+        {"img": "tn/TrainNote_02_memo_claude.png", "t": "AI answers based on what was learned", "d": "Memos are tagged as Important, Question, TODO and more. Based on the class records, AI answers the questions you noted."},
+        {"img": "tn/TrainNote_01_code.png", "t": "Saving and managing code", "d": "Code in Java, Python, SQL and other languages is saved with its programming language and a memo. Saved code can be reviewed later and copied in one click."}
+      ],
+      more: [["Live transcription", "Converts speech to text while recording the class. Supports pause, resume and downloading the recording."], ["AI clean-up of transcripts", "AI fixes recognition errors and removes unnecessary speech, turning the transcript into readable text."], ["Screenshot management", "Save several images at once by copy and paste or drag and drop, and add a description to each."], ["Backup and migration", "Export and import data as JSON, including moving it to another PC."], ["Access from a smartphone", "Open the app in a smartphone browser on the same Wi-Fi network."], ["Data stored in the browser", "Learning records are stored in the browser. When an AI feature is used, the data it needs is sent to the Claude API."]],
+      tech: [["React 18 + TypeScript", "UI component design and type safety"], ["Vite", "Development environment, builds and relaying API requests"], ["Claude API", "Generating study notes, answering questions and cleaning up transcripts"], ["Web Speech API / MediaRecorder", "Real-time speech recognition and recording"], ["localStorage / IndexedDB", "Storing text and image data in the browser"]],
+      points: [["Continuous improvement through real use", "Used it day to day in vocational classes, and added or improved features based on the problems and inconveniences that actually came up."], ["Prompt design for consistent AI output", "Defined the note's chapter structure, the items to include and the output format in the prompt, to make the generated notes more consistent."], ["Data managed in the browser", "Learning records are stored in the browser, so no external database is needed to store data."]]
+    }
+  },
+  {
+    id: "autonote", name: "AutoNote", repo: "https://github.com/ayumi529/AutoNote",
+    video: "an/AutoNote_demo_v6.mp4", poster: "an/autonote-lessons-list.png", thumb: "an/AutoNote_thumb.png",
+    stack: ["Java", "Spring Boot", "MyBatis", "MySQL", "Thymeleaf"],
+    ja: {
+      sub: "AIプロンプト生成によるHTML学習ノート作成アプリ",
+      one: "学習素材を整理し、AIへの指示文を自動生成。生成されたHTMLを取り込み、学習ノートとして保存。",
+      info: [["開発形態", "個人開発（企画・DB設計・実装・テスト）"], ["開発目的", "授業の素材を整理し、見返したくなるノートを費用ゼロで作る"], ["利用実績", "職業訓練の授業の復習に使用"], ["使用技術", "Java 21 / Spring Boot 3 / MyBatis / MySQL / Thymeleaf / Maven"]],
+      problem: "TrainNoteでは録音・文字起こしも実装していましたが、文字起こしの精度が十分でなく、スマホで録音していました。また、古いPCではマイクが音を拾わず、録音環境にも課題がありました。",
+      solution: "PCの買い替え後は標準の録音機能で対応できるようになったため、AutoNoteでは録音機能を持たせず、素材の管理とノート作成に機能を絞りました。\n\n職業訓練で学んだJava・Spring Boot・MyBatisを使って開発。AI APIをアプリに組み込まず、AIへの指示文を自動生成し、外部AIで作成したHTMLを取り込む方式を採用しました。",
+      flow: [["授業を登録", "タイトル・科目・授業日・コマ番号を登録"], ["学習素材を追加", "文字起こし・メモ・コード・画像・PDFを授業ごとに保存"], ["AIへの指示文を生成", "テンプレートを選び、登録した素材をもとに指示文を自動生成"], ["HTMLノートを保存", "外部AIで生成したHTMLを貼り付け、プレビュー・保存・閲覧"]],
+      feats: [
+        { img: "an/AutoNote_note_content.png", t: "3種類のテンプレートから選べる学習ノート", d: "「フィールドノート」「シンプル」「エディトリアル」の3種類のデザインを用意。同じ学習内容でも、用途や好みに合わせてノートの見た目を選べます。", li: ["画面上でプレビュー・全画面表示", "HTMLファイルとしてダウンロード", "取り込んだ画像をノート内に自動配置"] },
+        { img: "an/AutoNote-generate notes.png", t: "学習素材からAIへの指示文を自動生成", d: "文字起こし・メモ・コードなど、登録した素材をもとにノート作成用の指示文を自動生成。" },
+        { img: "an/autonote-lessons-list.png", t: "授業ごとに学習素材とノートを一元管理", d: "文字起こし・メモ・コード・添付ファイル・完成ノートを5つのタブで整理。授業単位で情報を管理でき、必要な学習内容をすぐに見つけられます。" }
+      ],
+      more: [["添付ファイルの管理", "画像・PDF・Word・Excel・PowerPointなどを1件20MBまで保存"], ["全授業のノートを一覧表示", "授業ごとに作成したノートをまとめて確認・復習"], ["授業情報の登録・編集・削除", "科目・授業日・コマ番号などを登録して管理"], ["データベース接続情報の安全な管理", "DBのパスワードをソースコードに直接記述せず、環境変数で管理"]],
+      tech: [["Java 21 / Spring Boot 3", "アプリケーションの処理や画面遷移を実装"], ["MyBatis", "SQLを使ったデータの登録・取得・更新・削除"], ["MySQL", "授業情報・学習素材・ノートなどを管理"], ["Thymeleaf / HTML / CSS", "ブラウザ上の画面と操作機能を実装"], ["Maven", "ライブラリ管理とビルド"]],
+      points: [["AI APIに依存しないノート作成の仕組み", "TrainNoteではClaude APIを利用してノートを生成。AutoNoteではAIへの指示文を自動生成し、外部AIで作成したHTMLを取り込む方式に変更。"], ["素材の有無に応じた柔軟なノート作成", "文字起こし・メモ・コードなどの素材を個別に管理。すべての素材が揃っていなくても、登録済みの情報だけでノートを作成できる設計に。"], ["役割を分けたアプリケーション設計", "画面表示・アプリケーションの処理・データ操作を分離。機能の追加や変更がしやすい構成に。"]]
+    },
+    en: {
+      thumb: "an/AutoNote_thumb_en.png",
+      sub: "An HTML study-note app built on AI prompt generation",
+      one: "Organises study materials and builds the prompt for AI automatically. The HTML that AI produces is imported and saved as a study note.",
+      info: [["Development", "Personal project (planning, DB design, build, testing)"], ["Purpose", "Organise class materials into notes worth rereading, at no cost"], ["Usage", "Used to review my vocational classes"], ["Stack", "Java 21 / Spring Boot 3 / MyBatis / MySQL / Thymeleaf / Maven"]],
+      problem: "TrainNote also handled recording and transcription, but the transcription was not accurate enough, so I recorded on my phone instead. My old PC's microphone also failed to pick up sound, so the recording setup itself was a problem.",
+      solution: "After I replaced my PC, its built-in recorder was good enough, so AutoNote has no recording feature and focuses on managing materials and creating notes.\n\nI built it with Java, Spring Boot and MyBatis, which I learned in the vocational program. Instead of building an AI API into the app, it generates the prompt for AI and imports the HTML that an external AI creates.",
+      flow: [["Register a class", "Title, subject, date and period"], ["Add study materials", "Save transcripts, memos, code, images and PDFs for each class"], ["Generate the AI prompt", "Choose a template; the prompt is generated from the saved materials"], ["Save the HTML note", "Paste the HTML generated by an external AI, then preview, save and view it"]],
+      feats: [
+        { img: "an/AutoNote_note_content.png", t: "Study notes in a choice of three templates", d: "Three designs are available: Field Note, Simple and Editorial. The same study content can be given a different look to suit its use or your preference.", li: ["Preview on screen or in full screen", "Download as an HTML file", "Attached images placed in the note automatically"] },
+        { img: "an/AutoNote-generate notes.png", t: "AI prompts generated from study materials", d: "A prompt for creating the note is generated automatically from the saved materials, such as transcripts, memos and code." },
+        { img: "an/autonote-lessons-list.png", t: "Materials and notes kept together for each class", d: "Transcripts, memos, code, attachments and finished notes are organised in five tabs. Everything is managed class by class, so the study content you need is quick to find." }
+      ],
+      more: [["Attachment management", "Save images, PDF, Word, Excel, PowerPoint and more, up to 20 MB each"], ["All notes in one list", "Check and review the notes created for each class in one place"], ["Register, edit and delete classes", "Manage classes by subject, date, period and more"], ["Secure database connection details", "Database passwords are kept in environment variables, not written in the source code"]],
+      tech: [["Java 21 / Spring Boot 3", "Application logic and page navigation"], ["MyBatis", "Creating, reading, updating and deleting data with SQL"], ["MySQL", "Stores class information, study materials, notes and more"], ["Thymeleaf / HTML / CSS", "Screens and interactions in the browser"], ["Maven", "Dependency management and builds"]],
+      points: [["Note creation that does not depend on an AI API", "TrainNote used the Claude API to generate notes. AutoNote instead generates the prompt for AI and imports the HTML created by an external AI."], ["Flexible note creation based on the materials available", "Transcripts, memos, code and other materials are managed separately. Notes can be created from whatever has been saved, even if not every material is there."], ["An application design with separate roles", "Page display, application logic and data access are kept separate, so features are easier to add or change."]]
+    }
+  }
+];
+
+const DI = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
+const ic = n => `${DI}${n}/${n}-original.svg`;
+const SKILLS = {
+  icons: [[ic("java"), ic("spring")], [ic("mysql")], [ic("html5"), ic("css3"), ic("javascript")], [ic("typescript"), ic("react")], [ic("claude")], [ic("git"), ic("github"), ic("vitejs")], [], [], []],
+  ja: [
+    ["Back end", "Java / Spring Framework", "Spring BootとMyBatisを使い、画面から受け取った情報を処理して、データベースに保存・表示する機能を作りました。画面、処理、データ操作を分けて構成しています。", ["AutoNote"]],
+    ["Database", "MySQL / SQL", "授業・メモ・添付ファイルなどを保存するデータベースを設計しました。SQLで必要な情報を検索し、登録・更新・削除する処理を実装しています。", ["AutoNote"]],
+    ["Front end", "HTML / CSS / JavaScript", "Web画面の見た目や操作を作成しました。スマートフォンでも見やすいレイアウトに対応しています。", ["AutoNote"]],
+    ["Front end", "TypeScript / React", "TrainNoteの画面を、再利用できる部品に分けて作成しました。TypeScriptでデータの型を定め、入力や処理の間違いに気づきやすくしています。", ["TrainNote"]],
+    ["AI", "Claude API / プロンプト設計", "TrainNoteではClaude APIを使い、学習記録から復習ノートを作る機能を実装しました。AutoNoteでは、登録した素材をもとに外部AIへの指示文を作り、生成されたHTMLを取り込めるようにしました。", ["TrainNote", "AutoNote"]],
+    ["Tools", "Git / GitHub / Vite / Maven", "GitとGitHubでソースコードの変更を管理しています。ViteやMavenを使った開発・ビルドも経験し、ポートフォリオはGitHub Pagesで公開しています。", ["全作品"]],
+    ["HR Systems", "PeopleSoft / Taleo / JAS / JRS", "人事・採用システムを、実務で利用者として日常的に使ってきました。人事記録や応募者情報を扱う中で、現場での使いやすさやデータの正確さを意識しています。", ["実務"]],
+    ["Business", "人事・カスタマーサービス", "米海軍佐世保基地の人事部門で約6年、採用や配置、人事手続きを担当しました。日本・カナダ・オーストラリアでは、接客・カスタマーサービスも経験しています。", ["実務"]],
+    ["Language", "日本語 / 英語", "日本語は母語、英語は実務で使用してきました。英語での資料作成やメール、会議での説明に対応できます。", ["実務"]]
+  ],
+  en: [
+    ["Back end", "Java / Spring Framework", "Using Spring Boot and MyBatis, I built features that process what is entered on screen, then save the data to the database and display it. The screens, the processing and the data access are kept separate.", ["AutoNote"]],
+    ["Database", "MySQL / SQL", "I designed a database that stores classes, memos, attachments and more, and wrote SQL to find the information needed and to add, update and delete it.", ["AutoNote"]],
+    ["Front end", "HTML / CSS / JavaScript", "I built the look and behaviour of web pages, with layouts that are easy to read on smartphones.", ["AutoNote"]],
+    ["Front end", "TypeScript / React", "I built the TrainNote screens from reusable components. Data types are defined in TypeScript, so mistakes in input or processing are easier to catch.", ["TrainNote"]],
+    ["AI", "Claude API / prompt design", "In TrainNote, I used the Claude API to build a feature that creates review notes from study records. In AutoNote, the app writes a prompt for an external AI from the registered materials, and the HTML that the AI produces can be imported.", ["TrainNote", "AutoNote"]],
+    ["Tools", "Git / GitHub / Vite / Maven", "I manage source code changes with Git and GitHub. I have also developed and built projects with Vite and Maven, and this portfolio is published on GitHub Pages.", ["All projects"]],
+    ["HR Systems", "PeopleSoft / Taleo / JAS / JRS", "I used HR and recruiting systems every day at work, as a user. Working with personnel records and applicant information, I pay attention to how easy a system is to use in daily work and to the accuracy of its data.", ["Work"]],
+    ["Business", "HR / customer service", "About six years in the human resources office of U.S. Fleet Activities Sasebo, handling recruitment, placement and personnel procedures. I also worked in customer service in Japan, Canada and Australia.", ["Work"]],
+    ["Language", "Japanese / English", "Japanese is my native language, and I have used English at work. I can write documents and emails in English and explain things in meetings.", ["Work"]]
+  ]
+};
+
+const T = {
+  ja: {
+    role: "HR × WEB DEVELOPMENT",
+    tag: "Bridging People, Data & Technology.",
+    catch: "人事の実務経験をベースに、\nデータとテクノロジーを活用した業務改善を探求しています。",
+    facts: [["6", "年", "人事の実務(米海軍基地)"], ["6", "年", "接客・カスタマーサービス"], ["3", "か国", "日本・カナダ・豪州"], ["4", "種", "使ってきた人事システム"]],
+    contact: "ご連絡はLinkedInのメッセージからお願いします。", view: "VIEW MORE →",
+    about: ["米海軍佐世保基地の人事部門で約6年間、採用を中心に人事業務を担当してきました。アメリカ人管理職には日本の雇用手続きを英語で説明し、日本側の関係機関とは要件を調整するなど、立場の異なる人たちの間に立って仕事を進めてきました。", "PeopleSoftやTaleoなど複数の人事システムを日常的に使う中で、正確なデータを整えることの大切さや、システムの使いにくさが業務に影響することを実感しました。システムがどのように動き、業務を支えているのかを知りたいと思い、職業訓練校でJavaを中心にWebアプリケーション開発で使用する周辺技術や、MVCモデルにおけるデータの受け渡し方法について学びました。", "個人開発では、IT学習を効率よく進め、復習にかかる手間を減らすため、TrainNoteとAutoNoteを作りました。自分の学習で感じた不便を、アプリで解決することに取り組んできました。"],
+    problem: "開発前の課題", solution: "課題へのアプローチ",
+    hStory: "開発背景", hFlow: "利用の流れ", hFeat: "主な機能", hMore: "その他の機能", hTech: "使用技術と実装内容", hPoints: "設計・開発上の工夫",
+    github: "GitHub", demo: "デモ", open: "デモを開く", back: "WORKS 一覧へ", prev: "前の作品", next: "次の作品"
+  },
+  en: {
+    role: "HR × WEB DEVELOPMENT",
+    tag: "Bridging People, Data & Technology.",
+    catch: "Building on hands-on HR experience,\nI explore ways to improve HR work through data and technology.",
+    facts: [["6", " yrs", "in HR at a U.S. Navy base"], ["6", " yrs", "in customer service"], ["3", "", "countries worked in"], ["4", "", "HR systems used"]],
+    contact: "Please get in touch through LinkedIn.", view: "VIEW MORE →",
+    about: ["I spent about six years in the human resources office of U.S. Fleet Activities Sasebo, working mainly on recruitment. I explained Japanese employment procedures to American managers in English and coordinated requirements with the relevant Japanese organizations, keeping work moving between people in different positions.", "Using several HR systems such as PeopleSoft and Taleo every day, I saw how much accurate data matters, and how a hard-to-use system affects the work. I wanted to understand how systems work and support the business, so at a vocational training school I studied Java and the related technologies used in web application development, as well as how data is passed in the MVC model.", "As personal projects, I built TrainNote and AutoNote to make my IT study more efficient and to cut the work of reviewing. I have been solving the problems I ran into in my own learning by building apps."],
+    problem: "The challenge", solution: "My approach",
+    hStory: "Background", hFlow: "How to use", hFeat: "Key features", hMore: "Other features", hTech: "Technologies and implementation", hPoints: "Design and development choices",
+    github: "GitHub", demo: "Demo", open: "Open the demo", back: "BACK TO WORKS", prev: "Previous", next: "Next"
+  }
+};
+
+/* ───────── 描画 ───────── */
+let lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ja";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const br = s => esc(s).replace(/\n/g, "<br>");
+const chips = arr => `<ul class="chips">${arr.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`;
+const pad = n => String(n + 1).padStart(2, "0");
+const paras = s => s.split("\n\n").map(x => `<p>${esc(x)}</p>`).join("");
+
+function home(t) {
+  return `
+  <section class="hero" id="top"><div>
+    <h1>AYUMI URATA</h1>
+    <p class="role">${t.role}</p>
+    <p class="tag">${esc(t.tag)}</p>
+    <p class="catch">${br(t.catch)}</p>
+    <div class="facts">${t.facts.map(([n, u, l]) => `<div><b>${n}<small>${u}</small></b><span>${esc(l)}</span></div>`).join("")}</div>
+  </div></section>
+
+  <section class="sec band" id="works"><div class="wrap">
+    <div class="sec-h"><h2>WORKS</h2></div>
+    <ul class="works-grid">
+      ${WORKS.map(w => `<li><a class="wcard" href="#/work/${w.id}">
+        <div class="thumb"><img src="${w[lang].thumb || w.thumb}" alt="" loading="lazy"></div>
+        <div class="body"><h3>${w.name}</h3><p>${w[lang].sub ? `<b class="sub">${esc(w[lang].sub)}</b>` : ""}${esc(w[lang].one)}</p>${chips(w.stack)}<span class="go">${t.view}</span></div></a></li>`).join("")}
+    </ul>
+  </div></section>
+
+  <section class="sec" id="skill"><div class="wrap">
+    <div class="sec-h"><h2>SKILL</h2></div>
+    <div class="skill-grid">${SKILLS[lang].map(([cat, h, d, used], i) => `
+      <div class="skill">
+        ${SKILLS.icons[i].length ? `<div class="icons">${SKILLS.icons[i].map(s => `<img src="${s}" alt="">`).join("")}</div>` : ""}
+        <p class="cat">${cat}</p><h3>${esc(h)}</h3><p>${esc(d)}</p>${chips(used)}
+      </div>`).join("")}
+    </div>
+  </div></section>
+
+  <section class="sec band" id="about"><div class="wrap narrow">
+    <div class="sec-h"><h2>ABOUT</h2></div>
+    <div class="about">${t.about.map(x => `<p>${esc(x)}</p>`).join("")}</div>
+  </div></section>
+
+  <section class="sec" id="contact"><div class="wrap">
+    <div class="sec-h"><h2>CONTACT</h2></div>
+    <p class="about">${esc(t.contact)}</p>
+    <div class="sns"><a href="https://github.com/ayumi529">GitHub</a><a href="https://www.linkedin.com/in/ayumi-urata-a196a03ab/">LinkedIn</a></div>
+  </div></section>`;
+}
+
+function detail(t, i) {
+  const w = WORKS[i], c = w[lang], prev = WORKS[i - 1], next = WORKS[i + 1];
+  const demo = w.demo ? w.demo + (lang === "en" ? "?lang=en" : "") : "";
+  return `
+  <div class="wrap narrow">
+    <div class="d-head"><p class="no">WORKS ${pad(i)}</p><h1>${w.name}</h1><p class="lead">${c.sub ? `<b class="sub">${esc(c.sub)}</b><span class="desc">${esc(c.one)}</span>` : esc(c.one)}</p>${w.demo ? `<p class="d-cta"><a href="${demo}">${t.open} →</a></p>` : ""}</div>
+  </div>
+  <div class="wrap"><div class="d-video">${w.video ? `<video autoplay muted loop playsinline preload="metadata" poster="${w.poster}" src="${w.video}"></video>` : `<a href="${demo}"><img src="${w.poster}" alt=""></a>`}</div></div>
+  <div class="wrap narrow">
+    <dl class="info">
+      ${c.info.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}
+      ${w.demo ? `<div><dt>${t.demo}</dt><dd><a href="${demo}">ayumi529.github.io/${w.demo}</a></dd></div>` : ""}
+      <div><dt>${t.github}</dt><dd><a href="${w.repo}">${w.repo.replace("https://", "")}</a></dd></div>
+    </dl>
+    <div class="d-sec"><h2>${t.hStory}</h2>
+      <div class="story"><div><h3>${t.problem}</h3>${paras(c.problem)}</div><div><h3>${t.solution}</h3>${paras(c.solution)}</div></div>
+    </div>
+    <div class="d-sec"><h2>${c.hFlow || t.hFlow}</h2>
+      <ol class="flow">${c.flow.map(([b, s]) => `<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("")}</ol>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="d-sec"><h2>${t.hFeat}</h2>
+      ${c.feats.map((f, j) => `
+      <div class="feat ${j % 2 ? "flip" : ""}">
+        <div class="shot"><img src="${f.img}" alt="" loading="lazy"></div>
+        <div><p class="n">FEATURE ${pad(j)}</p><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p>${f.li ? `<ul>${f.li.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>
+      </div>`).join("")}
+    </div>
+  </div>
+  <div class="wrap narrow">
+    <div class="d-sec"><h2>${t.hMore}</h2>
+      <div class="more">${c.more.map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("")}</div>
+    </div>
+    <div class="d-sec"><h2>${t.hTech}</h2>
+      <table>${c.tech.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table>
+    </div>
+    <div class="d-sec"><h2>${t.hPoints}</h2>
+      <ol class="points">${c.points.map(([b, s]) => `<li><div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join("")}</ol>
+    </div>
+    <div class="back"><a href="#/works">${t.back}</a></div>
+    <div class="pager">
+      ${prev ? `<a href="#/work/${prev.id}">← ${t.prev}<b>${prev.name}</b></a>` : "<span></span>"}
+      ${next ? `<a href="#/work/${next.id}" style="text-align:right">${t.next} →<b>${next.name}</b></a>` : "<span></span>"}
+    </div>
+  </div>`;
+}
+
+function render() {
+  const t = T[lang];
+  const route = location.hash.replace(/^#\/?/, "");
+  const m = route.match(/^work\/(.+)$/);
+  const i = m ? WORKS.findIndex(w => w.id === m[1]) : -1;
+  document.getElementById("app").innerHTML = (i >= 0 ? detail(t, i) : home(t)) + `<footer>© 2026 AYUMI URATA</footer>`;
+  document.documentElement.lang = lang;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  if (i >= 0) scrollTo(0, 0);
+  else if (route) document.getElementById(route)?.scrollIntoView();
+}
+
+addEventListener("hashchange", render);
+document.querySelectorAll(".lang button").forEach(b => b.onclick = () => { lang = b.dataset.lang; render(); });
+if (location.search.includes("shot")) document.documentElement.classList.add("shot");
+render();
+</script>
+</body>
+</html>
