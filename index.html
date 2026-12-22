@@ -103,6 +103,7 @@
   /* about */
   .about { max-width: 720px; margin: 0 auto; }
   .about p + p { margin-top: 16px; }
+  #contact .about { text-align: center; text-wrap: balance; word-break: auto-phrase; }
 
   /* contact */
   form { display: grid; gap: 22px; max-width: 640px; margin: 0 auto; }
@@ -406,7 +407,7 @@ function home(t) {
   <section class="sec" id="contact"><div class="wrap">
     <div class="sec-h"><h2>CONTACT</h2></div>
     <p class="about">${esc(t.contact)}</p>
-    <div class="sns"><a href="https://github.com/ayumi529">GitHub</a><a href="https://www.linkedin.com/in/ayumi-urata-a196a03ab/">LinkedIn</a></div>
+    <div class="sns"><a href="https://www.linkedin.com/in/ayumi-urata-a196a03ab/">LinkedIn</a></div>
   </div></section>`;
 }
 
